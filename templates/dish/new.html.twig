@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новое блюдо{% endblock %}
+
+{% block body %}
+    <h1>Добавить блюдо</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.price) }}
+        {{ form_row(form.save) }}
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_dish_index') }}">Назад к меню</a>
+{% endblock %}

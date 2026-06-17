@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ customer.name }}{% endblock %}
+
+{% block body %}
+    <h1>{{ customer.name }}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Имя</th>
+                <td>{{ customer.name }}</td>
+            </tr>
+            <tr>
+                <th>Телефон</th>
+                <td>{{ customer.phone }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_customer_edit', {'id': customer.id}) }}">Редактировать</a>
+    |
+    <a href="{{ path('app_customer_index') }}">Назад к списку</a>
+{% endblock %}

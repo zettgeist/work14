@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Новый заказ{% endblock %}
+
+{% block body %}
+    <h1>Создать заказ</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.customer) }}
+        {{ form_row(form.dishes) }}
+        {{ form_row(form.save) }}
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_order_index') }}">Назад к списку заказов</a>
+{% endblock %}

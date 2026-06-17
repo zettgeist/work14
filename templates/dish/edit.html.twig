@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Редактировать блюдо{% endblock %}
+
+{% block body %}
+    <h1>Редактировать блюдо</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.price) }}
+        {{ form_row(form.save) }}
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_dish_show', {'id': dish.id}) }}">Просмотреть</a>
+    |
+    <a href="{{ path('app_dish_index') }}">Назад к меню</a>
+{% endblock %}

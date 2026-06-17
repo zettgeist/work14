@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block body %}
+    <h1>Добро пожаловать в систему управления заказами!</h1>
+    <p>Перейдите в разделы:</p>
+    <ul>
+        <li><a href="{{ path('app_customer_index') }}">Клиенты</a></li>
+        <li><a href="{{ path('app_dish_index') }}">Меню</a></li>
+        <li><a href="{{ path('app_order_index') }}">Заказы</a></li>
+        <li><a href="{{ path('app_order_new') }}">Новый заказ</a></li>
+    </ul>
+{% endblock %}

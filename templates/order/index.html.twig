@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Заказы{% endblock %}
+
+{% block body %}
+    <h1>Список заказов</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Клиент</th>
+                <th>Дата создания</th>
+                <th>Блюда</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.customer.name }}</td>
+                <td>{{ order.createdAt|date('Y-m-d H:i:s') }}</td>
+                <td>
+                    {% for dish in order.dishes %}
+                        {{ dish.name }} ({{ dish.price|number_format(2, '.', '') }} руб.)<br>
+                    {% endfor %}
+                </td>
+                <td>
+                    <a href="{{ path('app_order_show', {'id': order.id}) }}">Просмотреть</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Нет заказов.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_order_new') }}">Создать новый заказ</a>
+{% endblock %}
